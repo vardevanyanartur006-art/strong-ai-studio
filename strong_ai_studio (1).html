@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b16">
+<title>STRONG AI STUDIO</title>
+<style>
+:root{--bg:#070b16;--panel:#0e1628;--panel2:#111e35;--line:#223653;--blue:#4ea1ff;--cyan:#54e5ff;--text:#edf5ff;--muted:#91a5c2;--purple:#a77bff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#12254b 0,transparent 42%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:#090f1d;border-right:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;padding:3px 8px 18px;border-bottom:1px solid var(--line)}
+.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#286bff,#52e5ff);display:grid;place-items:center;color:#06101e;font-weight:900;font-size:20px;box-shadow:0 0 25px #318bff55}
+.brand b{letter-spacing:1.3px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:2px}
+.nav-label{font-size:10px;color:#6f86a7;letter-spacing:1.8px;padding:0 10px;margin:3px 0}
+nav{display:grid;gap:6px}.nav{border:1px solid transparent;background:transparent;color:#b7c8df;padding:11px 12px;border-radius:11px;text-align:left;display:flex;align-items:center;gap:12px}
+.nav:hover,.nav.active{background:linear-gradient(90deg,#16335b,#111d33);border-color:#284d78;color:white}.nav span:first-child{width:20px;text-align:center;color:var(--cyan)}
+.side-bottom{margin-top:auto;border:1px solid var(--line);background:#0d1729;border-radius:13px;padding:13px}.side-bottom small{color:var(--muted)}
+main{padding:28px clamp(16px,4vw,48px);max-width:1400px;width:100%;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}.crumb{color:var(--muted);font-size:13px}.status{border:1px solid #1e694f;background:#0c2a24;color:#75e6b7;border-radius:30px;padding:7px 11px;font-size:11px}
+h1{font-size:clamp(27px,4vw,42px);margin:0 0 9px;letter-spacing:-1px}h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 24px #42dfff66}
+.sub{color:var(--muted);margin:0 0 26px;line-height:1.6}.hero{border:1px solid #25466e;background:linear-gradient(120deg,#101f39dd,#10172bdc);border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:0 15px 60px #0005;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #46b9ff22;border-radius:50%;right:-70px;top:-100px;box-shadow:0 0 0 25px #46b9ff08,0 0 0 55px #46b9ff06}
+.kicker{color:var(--cyan);font-size:11px;letter-spacing:2px;margin-bottom:12px}.hero h2{font-size:clamp(23px,3vw,32px);margin:0 0 8px}.hero p{color:var(--muted);max-width:650px;line-height:1.6;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:19px 0 26px}
+.card{border:1px solid var(--line);background:linear-gradient(145deg,#101b30,#0c1424);border-radius:15px;padding:17px;min-height:130px;transition:.2s}
+.card:hover{border-color:#397bb4;transform:translateY(-2px)}.card .ico{font-size:23px;margin-bottom:13px}.card b{display:block;margin-bottom:5px}.card small{color:var(--muted);line-height:1.5}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}.section-title h3{margin:0;font-size:17px}.muted{color:var(--muted);font-size:12px}
+.workspace{border:1px solid var(--line);background:#0c1424;border-radius:16px;padding:16px}
+textarea,input{width:100%;background:#080f1c;border:1px solid #29405f;border-radius:11px;color:var(--text);padding:13px;outline:none}
+textarea:focus,input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #54e5ff12}textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:10px;align-items:center;margin-top:11px;flex-wrap:wrap}.select{background:#0a1424;color:#dceaff;border:1px solid #29405f;border-radius:10px;padding:10px}
+.primary{border:0;border-radius:10px;padding:11px 17px;background:linear-gradient(100deg,#286dff,#28bde7);color:#061323;font-weight:750}.secondary{border:1px solid #345477;background:#14243c;color:#dceaff;border-radius:10px;padding:10px 14px}
+.page{display:none}.page.active{display:block}.project{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);background:#0d1728;border-radius:12px;padding:13px;margin-top:9px}.project p{margin:4px 0 0;color:var(--muted);font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.notice{border:1px solid #66522b;background:#241d10;color:#f3d59b;padding:13px;border-radius:12px;font-size:13px;line-height:1.5;margin-top:14px}
+.output{white-space:pre-wrap;color:#d9eaff;line-height:1.6;margin-top:14px}
+.mobile-head{display:none}
+@media(max-width:760px){.app{display:block}aside{position:sticky;top:0;z-index:5;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0;border:0}.side-bottom,.nav-label{display:none}nav{display:flex;overflow-x:auto;padding:8px 0 1px;gap:6px}.nav{white-space:nowrap;padding:9px 11px;font-size:12px}.nav span:first-child{width:auto}.nav::-webkit-scrollbar{display:none}main{padding:20px 14px 40px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.top{margin-bottom:20px}}
+@media(max-width:390px){.cards{grid-template-columns:1fr}.status{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="brand"><div class="logo">S</div><div><b>STRONG AI</b><small>STUDIO / BETA</small></div></div>
+ <div class="nav-label">WORKSPACE</div>
+ <nav>
+  <button class="nav active" data-page="home"><span>⌂</span> Գլխավոր</button>
+  <button class="nav" data-page="chat"><span>◉</span> Չատ</button>
+  <button class="nav" data-page="agent"><span>✧</span> AI Agent</button>
+  <button class="nav" data-page="website"><span>▣</span> Կայքեր</button>
+  <button class="nav" data-page="video"><span>▶</span> Վիդեո</button>
+  <button class="nav" data-page="image"><span>▧</span> Նկարներ</button>
+  <button class="nav" data-page="code"><span>⌘</span> Կոդ</button>
+  <button class="nav" data-page="projects"><span>▤</span> Իմ նախագծերը</button>
+  <button class="nav" data-page="settings"><span>⚙</span> Կարգավորումներ</button>
+ </nav>
+ <div class="side-bottom"><b>Բարի գալուստ</b><br><small>Քո AI աշխատանքային կենտրոնը։</small></div>
+</aside>
+<main>
+ <div class="top"><div class="crumb">STRONG AI STUDIO / <span id="crumb">HOME</span></div><div class="status">● LOCAL DEMO</div></div>
+
+ <section class="page active" id="home">
+  <div class="hero"><div class="kicker">YOUR CREATIVE AI WORKSPACE</div><h1>Ստեղծիր առանց <em>սահմանների։</em></h1><p>Մեկ հարթակ՝ գաղափարների, կայքերի, կոդի և ստեղծագործական նախագծերի համար։ Սկսիր այստեղից։</p></div>
+  <div class="section-title"><h3>Գործիքներ</h3><span class="muted">Ընտրիր բաժինը</span></div>
+  <div class="cards">
+   <button class="card" onclick="go('chat')"><div class="ico">💬</div><b>Սովորական չատ</b><small>Հարցեր, գաղափարներ և պատասխաններ։</small></button>
+   <button class="card" onclick="go('agent')"><div class="ico">🤖</div><b>AI Agent</b><small>Բազմաքայլ առաջադրանքների աշխատանքային տարածք։</small></button>
+   <button class="card" onclick="go('website')"><div class="ico">🌐</div><b>Կայքերի ստեղծում</b><small>Կայքի գաղափարից մինչև կոդ։</small></button>
+   <button class="card" onclick="go('video')"><div class="ico">🎬</div><b>Վիդեո Studio</b><small>Վիդեո գաղափարներ և գեներացման գործիքներ։</small></button>
+   <button class="card" onclick="go('image')"><div class="ico">🎨</div><b>Նկարների Studio</b><small>Պատկերների ստեղծման աշխատանքային տարածք։</small></button>
+   <button class="card" onclick="go('code')"><div class="ico">💻</div><b>Code Studio</b><small>Կոդի գրառում, պահպանում և նախագծեր։</small></button>
+  </div>
+  <div class="section-title"><h3>Արագ առաջադրանք</h3><span class="muted">Պահպանվում է որպես նախագիծ</span></div>
+  <div class="workspace"><textarea id="quickPrompt" placeholder="Օրինակ՝ ստեղծիր ժամանակակից կահույքի խանութի կայքի պլան..."></textarea><div class="row"><select class="select" id="quickType"><option>Գաղափար</option><option>Կայք</option><option>Agent առաջադրանք</option><option>Կոդ</option><option>Վիդեո գաղափար</option></select><button class="primary" onclick="saveQuick()">Պահպանել նախագիծը ↗</button></div></div>
+ </section>
+
+ <section class="page" id="chat"><h1>Սովորական <em>չատ</em></h1><p class="sub">AI զրույցի բաժին։ Մոդելի կապը կավելացնենք հաջորդ փուլում։</p><div class="workspace"><label class="muted">Քո հաղորդագրությունը</label><textarea id="chatPrompt" placeholder="Գրիր հաղորդագրություն..."></textarea><div class="row"><select class="select"><option>Gemini (կմիացվի)</option><option>Այլ մոդելներ՝ հետագայում</option></select><button class="primary" onclick="saveFrom('chatPrompt','Չատի հարց')">Պահպանել հարցը</button></div><div class="notice">Այս նախնական տարբերակում AI-ն դեռ միացված չէ։ API բանալին անվտանգ սերվերով միացնելուց հետո այս բաժինը կսկսի իրական պատասխաններ ստանալ։</div></div></section>
+
+ <section class="page" id="agent"><h1>Full <em>AI Agent</em></h1><p class="sub">Մեծ առաջադրանքները բաժանիր փոքր քայլերի և պահպանիր աշխատանքային պլանը։</p><div class="workspace"><textarea id="agentPrompt" placeholder="Օրինակ՝ ուսումնասիրիր իմ գաղափարը, կազմիր կայքի պլան, էջերի ցանկ և անհրաժեշտ ֆունկցիաները..."></textarea><div class="row"><select class="select"><option>Պլանավորել և առաջարկել քայլեր</option><option>Ստեղծել նախագծի առաջադրանք</option></select><button class="primary" onclick="saveFrom('agentPrompt','Agent առաջադրանք')">Պահպանել առաջադրանքը</button></div><div class="notice">Իրական ինքնուրույն Agent-ը հետագայում կստանա գործիքներ՝ ֆայլեր ստեղծելու, կոդ գրելու և արդյունքը ստուգելու համար։ Առանց հաստատման արտաքին գործողություններ չի կատարի։</div></div></section>
+
+ <section class="page" id="website"><h1>Website <em>Builder</em></h1><p class="sub">Նկարագրիր կայքը, որը ցանկանում ես ստեղծել։</p><div class="workspace"><textarea id="sitePrompt" placeholder="Ինչպիսի՞ կայք է պետք, ինչ բաժիններ ու գույներ պետք է ունենա..."></textarea><div class="row"><button class="primary" onclick="saveFrom('sitePrompt','Կայքի նախագիծ')">Պահպանել կայքի նախագիծը</button></div><div class="notice">Հաջորդ փուլում կավելացնենք HTML/CSS/JS գեներացում և կոդի նախադիտում։</div></div></section>
+
+ <section class="page" id="video"><h1>Video <em>Studio</em></h1><p class="sub">Վիդեոների գաղափարներ, սցենարներ և գեներացման աշխատանքային տարածք։</p><div class="workspace"><textarea id="videoPrompt" placeholder="Նկարագրիր վիդեոն՝ թեմա, ոճ, տևողություն, տեսարաններ..."></textarea><div class="row"><button class="primary" onclick="saveFrom('videoPrompt','Վիդեո նախագիծ')">Պահպանել վիդեոյի նախագիծը</button></div><div class="notice">Վիդեո գեներացումը կախված է առանձին ծառայությունների անվճար սահմանաչափերից։ Այս բաժինը դեռ գեներացում չի կատարում։</div></div></section>
+
+ <section class="page" id="image"><h1>Image <em>Studio</em></h1><p class="sub">Պահպանիր նկարների գաղափարներն ու prompt-երը։</p><div class="workspace"><textarea id="imagePrompt" placeholder="Նկարագրիր ցանկալի պատկերը..."></textarea><div class="row"><button class="primary" onclick="saveFrom('imagePrompt','Նկարի նախագիծ')">Պահպանել նկարի նախագիծը</button></div><div class="notice">Նկարների իրական գեներացումը կմիացնենք այն ծառայություններին, որոնք ունեն հասանելի անվճար տարբերակ։</div></div></section>
+
+ <section class="page" id="code"><h1>Code <em>Studio</em></h1><p class="sub">Պահպանիր կոդի առաջադրանքներն ու ծրագրավորման գաղափարները։</p><div class="workspace"><textarea id="codePrompt" placeholder="Ինչ ծրագիր կամ կոդ պետք է ստեղծել կամ ուղղել..."></textarea><div class="row"><button class="primary" onclick="saveFrom('codePrompt','Կոդի նախագիծ')">Պահպանել կոդի նախագիծը</button></div><div class="notice">Կոդի խմբագրիչը, ֆայլերի ներբեռնումը և AI օգնությունը կավելացնենք հաջորդ փուլում։</div></div></section>
+
+ <section class="page" id="projects"><h1>Իմ <em>նախագծերը</em></h1><p class="sub">Քո պահպանած գաղափարները այս սարքի դիտարկիչում են պահվում։</p><div class="row"><button class="secondary" onclick="exportProjects()">Արտահանել JSON</button><button class="secondary" onclick="clearProjects()">Մաքրել բոլորը</button></div><div id="projectList"></div></section>
+
+ <section class="page" id="settings"><h1>Կարգավորումներ</h1><p class="sub">Հարթակի կարգավորումները և AI կապերը։</p><div class="workspace"><b>AI մոդելներ</b><p class="muted">Gemini, OpenAI և այլ մոդելներ՝ ապագայում անվտանգ backend կապով։</p><div class="notice">Անվտանգություն․ API Key մի տեղադրիր այս HTML ֆայլի մեջ կամ հանրային կայքի կոդում։ Դրանք պետք է պահվեն սերվերի գաղտնի կարգավորումներում։ Այս դեմոյում API Key չի պահանջվում և չի պահպանվում։</div><div class="section-title"><h3>Տվյալների պահպանում</h3></div><p class="muted">Նախագծերը պահվում են այս դիտարկիչի Local Storage-ում։ Այլ սարքից ինքնաբերաբար չեն երևա։ Ամպային համաժամացումը կավելացնենք Supabase-ով։</p></div></section>
+</main>
+</div>
+<script>
+const names={home:"HOME",chat:"CHAT",agent:"AI AGENT",website:"WEBSITE BUILDER",video:"VIDEO STUDIO",image:"IMAGE STUDIO",code:"CODE STUDIO",projects:"MY PROJECTS",settings:"SETTINGS"};
+function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('crumb').textContent=names[id]||id;if(id==='projects')renderProjects();window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function getProjects(){try{return JSON.parse(localStorage.getItem('strong_ai_projects')||'[]')}catch(e){return []}}
+function setProjects(p){localStorage.setItem('strong_ai_projects',JSON.stringify(p))}
+function saveProject(title,prompt){if(!prompt.trim()){alert('Նախ գրիր առաջադրանքը։');return}let p=getProjects();p.unshift({id:Date.now(),title,prompt,created:new Date().toLocaleString('hy-AM')});setProjects(p);alert('Նախագիծը պահպանվեց։');}
+function saveFrom(id,title){saveProject(title,document.getElementById(id).value)}
+function saveQuick(){saveProject(document.getElementById('quickType').value,document.getElementById('quickPrompt').value)}
+function renderProjects(){let box=document.getElementById('projectList'),p=getProjects();box.innerHTML='';if(!p.length){box.innerHTML='<p class="muted" style="margin-top:20px">Դեռ պահպանված նախագծեր չկան։</p>';return}p.forEach(x=>{let d=document.createElement('div');d.className='project';let info=document.createElement('div'),b=document.createElement('b'),small=document.createElement('small'),txt=document.createElement('p'),del=document.createElement('button');b.textContent=x.title;small.textContent=x.created;txt.textContent=x.prompt;info.append(b,small,txt);del.className='secondary';del.textContent='Ջնջել';del.onclick=()=>{setProjects(getProjects().filter(y=>y.id!==x.id));renderProjects()};d.append(info,del);box.append(d)})}
+function exportProjects(){let blob=new Blob([JSON.stringify(getProjects(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='strong-ai-projects.json';a.click();URL.revokeObjectURL(a.href)}
+function clearProjects(){if(confirm('Ջնջե՞լ բոլոր պահպանված նախագծերը։')){setProjects([]);renderProjects()}}
+</script>
+</body>
+</html>

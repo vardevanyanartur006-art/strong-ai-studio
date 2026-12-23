@@ -1,2 +1,2 @@
 # strong-ai-studio
-index.html
+STRONG AI STUDIO - Personal AI Workspace
